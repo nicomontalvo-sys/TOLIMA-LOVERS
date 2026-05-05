@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOLIMA LOVERS — Sabores Auténticos del Corazón de Colombia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rojo: #C8341A;
+    --rojo-oscuro: #9E2612;
+    --dorado: #D4A017;
+    --dorado-claro: #F5D35A;
+    --crema: #FDF6ED;
+    --crema-oscura: #F0E4D0;
+    --verde-wa: #25D366;
+    --texto: #1A1008;
+    --texto-suave: #5C4A30;
+    --blanco: #FFFFFF;
+    --sombra: 0 4px 24px rgba(0,0,0,0.10);
+    --sombra-hover: 0 10px 40px rgba(0,0,0,0.18);
+    --radio: 14px;
+    --radio-sm: 8px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--crema);
+    color: var(--texto);
+    min-height: 100vh;
+  }
+
+  /* ─── BANNER PROMO TOP ─── */
+  .banner-promo {
+    background: linear-gradient(90deg, var(--rojo-oscuro), var(--rojo), #E8481E, var(--rojo));
+    background-size: 400% 100%;
+    animation: slideGradient 8s ease infinite;
+    color: #fff;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 16px;
+    letter-spacing: 0.04em;
+  }
+  @keyframes slideGradient { 0%,100%{background-position:0%} 50%{background-position:100%} }
+  .banner-promo span { color: var(--dorado-claro); font-weight: 700; }
+
+  /* ─── HEADER ─── */
+  header {
+    background: var(--texto);
+    color: var(--blanco);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--blanco);
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo .corazon { color: var(--rojo); font-size: 20px; }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .btn-carrito-header {
+    background: var(--rojo);
+    color: #fff;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-carrito-header:hover { background: var(--rojo-oscuro); transform: scale(1.03); }
+  .badge-count {
+    background: var(--dorado);
+    color: var(--texto);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--texto);
+    color: var(--blanco);
+    padding: 64px 24px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 70% at 50% 110%, rgba(200,52,26,0.55), transparent);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(212,160,23,0.18);
+    border: 1px solid var(--dorado);
+    color: var(--dorado-claro);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 50px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 7vw, 72px);
+    font-weight: 900;
+    line-height: 1.08;
+    margin-bottom: 18px;
+    letter-spacing: -0.03em;
+  }
+  .hero h1 em { color: var(--rojo); font-style: italic; }
+  .hero p {
+    font-size: 17px;
+    color: rgba(255,255,255,0.70);
+    max-width: 500px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
+  }
+  .hero-cta-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-hero {
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.15s, box-shadow 0.2s;
+  }
+  .btn-hero:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+  .btn-hero-primary { background: var(--rojo); color: #fff; }
+  .btn-hero-secondary { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.35); }
+
+  /* ─── TRUST BAR ─── */
+  .trust-bar {
+    background: var(--blanco);
+    border-bottom: 1px solid var(--crema-oscura);
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 16px 28px;
+    border-right: 1px solid var(--crema-oscura);
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--texto-suave);
+  }
+  .trust-item:last-child { border-right: none; }
+  .trust-icon { font-size: 20px; }
+
+  /* ─── AUTORIDAD ─── */
+  .autoridad {
+    background: var(--crema-oscura);
+    padding: 48px 24px;
+    text-align: center;
+  }
+  .autoridad h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .autoridad-sub {
+    color: var(--texto-suave);
+    font-size: 15px;
+    margin-bottom: 32px;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    max-width: 700px;
+    margin: 0 auto 36px;
+  }
+  .stat-card {
+    background: var(--blanco);
+    border-radius: var(--radio);
+    padding: 20px 16px;
+    box-shadow: var(--sombra);
+  }
+  .stat-numero {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--rojo);
+    line-height: 1;
+  }
+  .stat-label { font-size: 12px; color: var(--texto-suave); margin-top: 4px; font-weight: 500; }
+  .testimonios { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; max-width: 900px; margin: 0 auto; }
+  .testimonio {
+    background: var(--blanco);
+    border-radius: var(--radio);
+    padding: 20px;
+    box-shadow: var(--sombra);
+    text-align: left;
+  }
+  .testimonio-estrellas { color: var(--dorado); font-size: 14px; margin-bottom: 8px; }
+  .testimonio-texto { font-size: 14px; color: var(--texto-suave); line-height: 1.6; font-style: italic; margin-bottom: 12px; }
+  .testimonio-autor { font-size: 13px; font-weight: 500; }
+  .testimonio-ciudad { font-size: 11px; color: var(--texto-suave); }
+
+  /* ─── OFERTA URGENTE ─── */
+  .oferta-urgente {
+    background: linear-gradient(135deg, var(--rojo-oscuro) 0%, #A82810 100%);
+    color: #fff;
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .oferta-urgente h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .oferta-urgente p { font-size: 15px; opacity: 0.85; margin-bottom: 16px; }
+  .countdown {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .cd-bloque {
+    background: rgba(0,0,0,0.28);
+    border-radius: 10px;
+    padding: 10px 14px;
+    min-width: 60px;
+  }
+  .cd-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1;
+    display: block;
+  }
+  .cd-label { font-size: 10px; opacity: 0.7; letter-spacing: 0.08em; }
+  .btn-oferta {
+    background: var(--dorado);
+    color: var(--texto);
+    border: none;
+    padding: 13px 32px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .btn-oferta:hover { transform: scale(1.04); }
+
+  /* ─── FILTRO ─── */
+  .seccion-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    padding: 40px 16px 8px;
+  }
+  .seccion-sub { text-align: center; color: var(--texto-suave); font-size: 15px; padding-bottom: 24px; }
+  .filtro-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 0 16px 24px;
+  }
+  .btn-filtro {
+    background: var(--blanco);
+    border: 1.5px solid var(--crema-oscura);
+    color: var(--texto-suave);
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-filtro:hover, .btn-filtro.activo {
+    background: var(--rojo);
+    border-color: var(--rojo);
+    color: #fff;
+  }
+
+  /* ─── GRID PRODUCTOS ─── */
+  .grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 0 20px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .producto-card {
+    background: var(--blanco);
+    border-radius: var(--radio);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .producto-card:hover { transform: translateY(-4px); box-shadow: var(--sombra-hover); }
+  .badge-prod {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--rojo);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 50px;
+    z-index: 2;
+  }
+  .badge-prod.dorado { background: var(--dorado); color: var(--texto); }
+  .prod-img-wrap { position: relative; overflow: hidden; height: 165px; }
+  .prod-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s;
+  }
+  .producto-card:hover .prod-img-wrap img { transform: scale(1.06); }
+  .prod-info { padding: 14px; flex: 1; display: flex; flex-direction: column; }
+  .prod-nombre {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+  .prod-origen { font-size: 11px; color: var(--texto-suave); margin-bottom: 8px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+  .prod-precio-wrap { display: flex; align-items: baseline; gap: 6px; margin-bottom: 10px; }
+  .prod-precio { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--rojo); }
+  .prod-precio-tachado { font-size: 13px; color: #999; text-decoration: line-through; }
+  .prod-descuento { font-size: 11px; background: #FDECEA; color: var(--rojo); font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+  .social-proof-mini { font-size: 11px; color: var(--texto-suave); margin-bottom: 12px; display: flex; align-items: center; gap: 5px; }
+  .sp-estrella { color: var(--dorado); font-size: 12px; }
+  .btn-agregar {
+    background: var(--rojo);
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: var(--radio-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin-top: auto;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .btn-agregar:hover { background: var(--rojo-oscuro); }
+  .btn-agregar:active { transform: scale(0.97); }
+
+  /* ─── SECCIÓN DUELO ─── */
+  .duelo-section {
+    background: var(--texto);
+    color: var(--blanco);
+    padding: 48px 24px;
+    text-align: center;
+  }
+  .duelo-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .duelo-section p { color: rgba(255,255,255,0.65); font-size: 14px; margin-bottom: 28px; }
+  .duelo-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .duelo-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: var(--radio);
+    padding: 20px;
+    width: 200px;
+    transition: border-color 0.2s;
+  }
+  .duelo-card:hover { border-color: var(--rojo); }
+  .duelo-card img { width: 130px; height: 130px; object-fit: cover; border-radius: 10px; margin-bottom: 12px; }
+  .duelo-card h4 { font-family: 'Playfair Display', serif; font-size: 15px; margin-bottom: 12px; }
+  .vs-badge {
+    width: 44px;
+    height: 44px;
+    background: var(--rojo);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .btn-duelo {
+    background: var(--rojo);
+    color: #fff;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-duelo:hover { background: var(--rojo-oscuro); }
+
+  /* ─── CARRITO SIDEBAR ─── */
+  .carrito-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 2000;
+  }
+  .carrito-sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 340px;
+    max-width: 95vw;
+    height: 100vh;
+    background: var(--blanco);
+    z-index: 2001;
+    transform: translateX(110%);
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -8px 0 40px rgba(0,0,0,0.18);
+  }
+  .carrito-sidebar.open { transform: translateX(0); }
+  .carrito-overlay.open { display: block; }
+  .carrito-header {
+    background: var(--texto);
+    color: #fff;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .carrito-header h3 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; }
+  .btn-cerrar-carrito {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px;
+    transition: opacity 0.15s;
+  }
+  .btn-cerrar-carrito:hover { opacity: 0.7; }
+  .carrito-body { flex: 1; overflow-y: auto; padding: 16px; }
+  .carrito-vacio { text-align: center; padding: 48px 24px; color: var(--texto-suave); }
+  .carrito-vacio .vacio-icon { font-size: 48px; margin-bottom: 12px; }
+  .carrito-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--crema-oscura);
+  }
+  .carrito-item img { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+  .ci-info { flex: 1; }
+  .ci-nombre { font-size: 14px; font-weight: 500; margin-bottom: 2px; line-height: 1.3; }
+  .ci-precio { font-size: 13px; color: var(--rojo); font-weight: 600; }
+  .ci-controles { display: flex; align-items: center; gap: 8px; }
+  .btn-ctrl {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--crema-oscura);
+    background: var(--blanco);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    line-height: 1;
+    transition: background 0.15s;
+    color: var(--texto);
+  }
+  .btn-ctrl:hover { background: var(--crema-oscura); }
+  .ci-cant { font-size: 14px; font-weight: 600; min-width: 16px; text-align: center; }
+  .carrito-footer { padding: 16px; border-top: 1px solid var(--crema-oscura); }
+  .subtotal-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 14px; }
+  .total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .total-label { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; }
+  .total-monto { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 900; color: var(--rojo); }
+  .garantia-mini {
+    font-size: 11px;
+    color: var(--texto-suave);
+    text-align: center;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .btn-wa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: var(--verde-wa);
+    color: #fff;
+    border: none;
+    padding: 14px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    transition: transform 0.15s, box-shadow 0.2s;
+  }
+  .btn-wa:hover { transform: scale(1.02); box-shadow: 0 6px 20px rgba(37,211,102,0.4); }
+  .btn-vaciar-link {
+    background: none;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--texto-suave);
+    cursor: pointer;
+    text-decoration: underline;
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  /* ─── TOP ELO ─── */
+  .top-section { background: var(--crema-oscura); padding: 20px 0 40px; }
+
+  /* ─── GARANTÍAS ─── */
+  .garantias {
+    background: var(--blanco);
+    padding: 48px 24px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .garantia-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    max-width: 220px;
+  }
+  .garantia-icon { font-size: 28px; flex-shrink: 0; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--texto);
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    padding: 28px;
+    font-size: 13px;
+  }
+  footer strong { color: var(--rojo); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 600px) {
+    .trust-bar { justify-content: flex-start; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    header { padding: 0 14px; }
+    .logo { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- BANNER PROMO -->
+<div class="banner-promo">
+  🔥 Envío GRATIS en pedidos superiores a <span>$60.000</span> — Solo hasta agotar stock
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <span class="corazon">❤</span> TOLIMA LOVERS
+  </div>
+  <div class="header-right">
+    <button class="btn-carrito-header" onclick="abrirCarrito()">
+      🧺 Carrito <span class="badge-count" id="badge-header">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">★ Productos artesanales del Tolima</div>
+  <h1>Sabores que <em>enamoran</em> desde el corazón de Colombia</h1>
+  <p>Conectamos el alma del Tolima con tu mesa. Productos auténticos, elaborados con tradición y amor por sus tierras.</p>
+  <div class="hero-cta-group">
+    <button class="btn-hero btn-hero-primary" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">Ver catálogo →</button>
+    <button class="btn-hero btn-hero-secondary" onclick="abrirCarrito()">🧺 Mi pedido</button>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-icon">🌿</span> 100% auténtico</div>
+  <div class="trust-item"><span class="trust-icon">🚚</span> Entrega rápida</div>
+  <div class="trust-item"><span class="trust-icon">💬</span> Atención directa WhatsApp</div>
+  <div class="trust-item"><span class="trust-icon">🔒</span> Compra segura</div>
+</div>
+
+<!-- AUTORIDAD / SOCIAL PROOF -->
+<section class="autoridad">
+  <h2>Más de 3 años llevando el Tolima a tu puerta</h2>
+  <p class="autoridad-sub">Los números hablan por nosotros</p>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-numero">+2.400</div><div class="stat-label">Clientes felices</div></div>
+    <div class="stat-card"><div class="stat-numero">4.9★</div><div class="stat-label">Calificación promedio</div></div>
+    <div class="stat-card"><div class="stat-numero">+120</div><div class="stat-label">Ciudades con envío</div></div>
+    <div class="stat-card"><div class="stat-numero">3</div><div class="stat-label">Años de trayectoria</div></div>
+  </div>
+  <div class="testimonios">
+    <div class="testimonio">
+      <div class="testimonio-estrellas">★★★★★</div>
+      <p class="testimonio-texto">"La lechona llegó perfectamente sellada. Igual o mejor que la que comí en Ibagué. Totalmente recomendado."</p>
+      <div class="testimonio-autor">Juliana M.</div>
+      <div class="testimonio-ciudad">Bogotá</div>
+    </div>
+    <div class="testimonio">
+      <div class="testimonio-estrellas">★★★★★</div>
+      <p class="testimonio-texto">"Las achiras artesanales son increíbles. Nunca pensé que iba a poder conseguirlas en Medellín. Mi familia las ama."</p>
+      <div class="testimonio-autor">Camilo R.</div>
+      <div class="testimonio-ciudad">Medellín</div>
+    </div>
+    <div class="testimonio">
+      <div class="testimonio-estrellas">★★★★★</div>
+      <p class="testimonio-texto">"El quesillo es exactamente el sabor de mi infancia. El servicio por WhatsApp fue rapidísimo y muy amable."</p>
+      <div class="testimonio-autor">Adriana L.</div>
+      <div class="testimonio-ciudad">Cali</div>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA URGENTE -->
+<section class="oferta-urgente">
+  <h3>⚡ Combo especial: Lechona + Achiras + Quesillo</h3>
+  <p>Solo por esta semana — ahorra $15.000 en el combo más vendido de Tolima Lovers</p>
+  <div class="countdown">
+    <div class="cd-bloque"><span class="cd-num" id="cd-h">--</span><span class="cd-label">Horas</span></div>
+    <div class="cd-bloque"><span class="cd-num" id="cd-m">--</span><span class="cd-label">Min</span></div>
+    <div class="cd-bloque"><span class="cd-num" id="cd-s">--</span><span class="cd-label">Seg</span></div>
+  </div>
+  <button class="btn-oferta" onclick="agregarCombo()">🛒 Quiero el combo ahora</button>
+</section>
+
+<!-- CATÁLOGO -->
+<div id="catalogo">
+  <h2 class="seccion-titulo">Catálogo Tolima Lovers</h2>
+  <p class="seccion-sub">Seleccionados directo del productor tolimense</p>
+  <div class="filtro-wrapper" id="filtros"></div>
+  <div class="grid-productos" id="productos"></div>
+</div>
+
+<!-- TOP ELO -->
+<section class="top-section">
+  <h2 class="seccion-titulo">🏆 Los favoritos de la comunidad</h2>
+  <p class="seccion-sub">Rankeados por los votos de nuestros clientes</p>
+  <div class="grid-productos" id="top"></div>
+</section>
+
+<!-- DUELO -->
+<section class="duelo-section">
+  <h2>⚔️ El Gran Duelo Tolimense</h2>
+  <p>Vota por tu favorito y ayuda a rankear nuestros productos</p>
+  <div class="duelo-grid" id="duelo-container"></div>
+</section>
+
+<!-- GARANTÍAS -->
+<div class="garantias">
+  <div class="garantia-item"><span class="garantia-icon">🌱</span><span>Productos 100% auténticos de pequeños productores tolimenses</span></div>
+  <div class="garantia-item"><span class="garantia-icon">🚚</span><span>Envío en 24-72h a todo Colombia con empaque especial</span></div>
+  <div class="garantia-item"><span class="garantia-icon">💬</span><span>Atención directa y personalizada por WhatsApp</span></div>
+  <div class="garantia-item"><span class="garantia-icon">↩️</span><span>Garantía de satisfacción: si no queda feliz, lo resolvemos</span></div>
+</div>
+
+<!-- CARRITO OVERLAY -->
+<div class="carrito-overlay" id="carrito-overlay" onclick="cerrarCarrito()"></div>
+<div class="carrito-sidebar" id="carrito-sidebar">
+  <div class="carrito-header">
+    <h3>🧺 Tu pedido</h3>
+    <button class="btn-cerrar-carrito" onclick="cerrarCarrito()">✕</button>
+  </div>
+  <div class="carrito-body" id="carrito-body">
+    <div class="carrito-vacio" id="carrito-vacio">
+      <div class="vacio-icon">🛒</div>
+      <p>Tu carrito está vacío</p>
+      <p style="font-size:13px;margin-top:6px;color:#999">Agrega productos del catálogo</p>
+    </div>
+    <div id="lista-carrito"></div>
+  </div>
+  <div class="carrito-footer">
+    <div class="subtotal-row">
+      <span style="color:var(--texto-suave);font-size:13px">Subtotal</span>
+      <span style="font-size:14px;font-weight:500">$<span id="total-text">0</span></span>
+    </div>
+    <div class="total-row">
+      <span class="total-label">Total</span>
+      <span class="total-monto">$<span id="total-text-2">0</span></span>
+    </div>
+    <div class="garantia-mini">🔒 Compra 100% segura por WhatsApp</div>
+    <button class="btn-wa" id="btn-whatsapp">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Pedir por WhatsApp
+    </button>
+    <button class="btn-vaciar-link" id="btn-vaciar">Vaciar carrito</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>❤ TOLIMA LOVERS</strong> — Sabores que enamoran desde el corazón de Colombia<br>
+  <span style="font-size:11px;margin-top:6px;display:block">© 2025 · Hecho con amor en el Tolima</span>
+</footer>
+
+<script>
+const productos = [
+  {id:1, nombre:"Lechona Premium", precio:28000, precioTachado:35000, categoria:"comida", imagen:"https://www.fasaga.com.co/wp-content/uploads/2024/08/IMG_5829-Photoroom.png", elo:1200, badge:"Más vendido", rating:4.9, reseñas:142, origen:"Espinal, Tolima"},
+  {id:2, nombre:"Achiras Artesanales", precio:15000, precioTachado:null, categoria:"comida", imagen:"https://mercacentro.vtexassets.com/arquivos/ids/168356/achiras-del-tolima-70-g-1.jpg", elo:1100, badge:"Artesanal", rating:4.8, reseñas:98, origen:"Campoalegre, Huila"},
+  {id:3, nombre:"Quesillo Tolimense", precio:32000, precioTachado:38000, categoria:"comida", imagen:"https://elcampesino.co/wp-content/uploads/2018/09/colombia_quesillo.jpg", elo:1050, badge:"Oferta", rating:4.9, reseñas:203, origen:"Ibagué, Tolima"},
+  {id:4, nombre:"Aguardiente Tapa Roja", precio:22000, precioTachado:null, categoria:"bebida", imagen:"https://mercacentro.vtexassets.com/arquivos/ids/177129-800-auto", elo:900, badge:null, rating:4.7, reseñas:67, origen:"Tolima"},
+  {id:5, nombre:"Artesanía Ocobo", precio:25000, precioTachado:null, categoria:"otros", imagen:"https://nube.elolfato.com/wp-content/uploads/2025/09/IBAL-2.png", elo:850, badge:"Edición limitada", rating:4.6, reseñas:34, origen:"Natagaima, Tolima"}
+];
+
+const carrito = new Map();
+const formato = new Intl.NumberFormat("es-CO");
+
+/* ─ FILTROS ─ */
+const categorias = [
+  {val:"todos", label:"Todos"},
+  {val:"comida", label:"🍽 Comida"},
+  {val:"bebida", label:"🥃 Bebida"},
+  {val:"otros", label:"🎨 Otros"}
+];
+let catActiva = "todos";
+
+function renderFiltros() {
+  document.getElementById("filtros").innerHTML = categorias.map(c =>
+    `<button class="btn-filtro${c.val===catActiva?' activo':''}" onclick="filtrar('${c.val}')">${c.label}</button>`
+  ).join("");
+}
+
+function filtrar(cat) {
+  catActiva = cat;
+  renderFiltros();
+  const lista = cat === "todos" ? productos : productos.filter(p => p.categoria === cat);
+  renderProductos(lista, "productos");
+}
+
+/* ─ CARD ─ */
+function cardHTML(p) {
+  const descuento = p.precioTachado ? Math.round((1 - p.precio/p.precioTachado)*100) : null;
+  return `
+  <div class="producto-card">
+    ${p.badge ? `<div class="badge-prod${p.badge==='Más vendido'?' dorado':''}">${p.badge}</div>` : ''}
+    <div class="prod-img-wrap">
+      <img src="${p.imagen}" alt="${p.nombre}" onerror="this.src='https://via.placeholder.com/300x200?text=Foto+no+disponible'">
+    </div>
+    <div class="prod-info">
+      <div class="prod-nombre">${p.nombre}</div>
+      <div class="prod-origen">📍 ${p.origen}</div>
+      <div class="social-proof-mini">
+        <span class="sp-estrella">★</span> ${p.rating} · ${p.reseñas} reseñas
+      </div>
+      <div class="prod-precio-wrap">
+        <div class="prod-precio">$${formato.format(p.precio)}</div>
+        ${p.precioTachado ? `<div class="prod-precio-tachado">$${formato.format(p.precioTachado)}</div>` : ''}
+        ${descuento ? `<div class="prod-descuento">-${descuento}%</div>` : ''}
+      </div>
+      <button class="btn-agregar" onclick="agregar(${p.id})">+ Agregar al pedido</button>
+    </div>
+  </div>`;
+}
+
+function renderProductos(lista, contenedor) {
+  document.getElementById(contenedor).innerHTML = lista.map(cardHTML).join("");
+}
+
+function renderTop() {
+  const top = [...productos].sort((a,b) => b.elo - a.elo).slice(0,3);
+  renderProductos(top, "top");
+}
+
+/* ─ CARRITO ─ */
+function agregar(id) {
+  const p = productos.find(x => x.id === id);
+  if (carrito.has(id)) carrito.get(id).cantidad++;
+  else carrito.set(id, {...p, cantidad:1});
+  renderCarrito();
+  // Feedback visual
+  const btn = event && event.target;
+  if (btn) { btn.textContent = "✓ Agregado"; setTimeout(() => btn.textContent = "+ Agregar al pedido", 1200); }
+}
+
+function restar(id) {
+  if (!carrito.has(id)) return;
+  carrito.get(id).cantidad--;
+  if (carrito.get(id).cantidad <= 0) carrito.delete(id);
+  renderCarrito();
+}
+
+function renderCarrito() {
+  const lista = document.getElementById("lista-carrito");
+  const vacio = document.getElementById("carrito-vacio");
+  lista.innerHTML = "";
+  let total = 0, items = 0;
+
+  carrito.forEach(p => {
+    total += p.precio * p.cantidad;
+    items += p.cantidad;
+    lista.innerHTML += `
+    <div class="carrito-item">
+      <img src="${p.imagen}" alt="${p.nombre}" onerror="this.src='https://via.placeholder.com/52'">
+      <div class="ci-info">
+        <div class="ci-nombre">${p.nombre}</div>
+        <div class="ci-precio">$${formato.format(p.precio * p.cantidad)}</div>
+      </div>
+      <div class="ci-controles">
+        <button class="btn-ctrl" onclick="restar(${p.id})">−</button>
+        <span class="ci-cant">${p.cantidad}</span>
+        <button class="btn-ctrl" onclick="agregar(${p.id})">+</button>
+      </div>
+    </div>`;
+  });
+
+  vacio.style.display = items === 0 ? "block" : "none";
+  const totalFmt = formato.format(total);
+  document.getElementById("total-text").textContent = totalFmt;
+  document.getElementById("total-text-2").textContent = totalFmt;
+  document.getElementById("badge-header").textContent = items;
+  document.getElementById("cantidad-carrito") && (document.getElementById("cantidad-carrito").textContent = items);
+}
+
+/* ─ SIDEBAR ─ */
+function abrirCarrito() {
+  document.getElementById("carrito-sidebar").classList.add("open");
+  document.getElementById("carrito-overlay").classList.add("open");
+}
+function cerrarCarrito() {
+  document.getElementById("carrito-sidebar").classList.remove("open");
+  document.getElementById("carrito-overlay").classList.remove("open");
+}
+
+/* ─ VACIAR ─ */
+document.getElementById("btn-vaciar").onclick = () => {
+  carrito.clear();
+  renderCarrito();
+};
+
+/* ─ WHATSAPP ─ */
+document.getElementById("btn-whatsapp").onclick = () => {
+  if (carrito.size === 0) { alert("Tu carrito está vacío 🛒"); return; }
+  let msg = "Hola! Quiero hacer un pedido de *Tolima Lovers* 🌟%0A%0A";
+  let total = 0;
+  carrito.forEach(p => {
+    msg += `• ${p.nombre} x${p.cantidad} → $${formato.format(p.precio * p.cantidad)}%0A`;
+    total += p.precio * p.cantidad;
+  });
+  msg += `%0A*Total: $${formato.format(total)}*%0A%0APor favor confírmame la disponibilidad 🙏`;
+  window.open(`https://wa.me/573153895371?text=${msg}`);
+};
+
+/* ─ COMBO ─ */
+function agregarCombo() {
+  [1,2,3].forEach(id => agregar(id));
+  abrirCarrito();
+}
+
+/* ─ DUELO ─ */
+function duelo() {
+  const a = productos[Math.random() * productos.length | 0];
+  let b;
+  do { b = productos[Math.random() * productos.length | 0]; } while (a.id === b.id);
+  document.getElementById("duelo-container").innerHTML = `
+  <div class="duelo-card">
+    <img src="${a.imagen}" alt="${a.nombre}" onerror="this.src='https://via.placeholder.com/130'">
+    <h4>${a.nombre}</h4>
+    <button class="btn-duelo" onclick="votar(${a.id},${b.id})">Elegir este ❤</button>
+  </div>
+  <div class="vs-badge">VS</div>
+  <div class="duelo-card">
+    <img src="${b.imagen}" alt="${b.nombre}" onerror="this.src='https://via.placeholder.com/130'">
+    <h4>${b.nombre}</h4>
+    <button class="btn-duelo" onclick="votar(${b.id},${a.id})">Elegir este ❤</button>
+  </div>`;
+}
+
+function votar(g, p) {
+  productos.find(x => x.id === g).elo += 20;
+  productos.find(x => x.id === p).elo -= 20;
+  renderTop();
+  duelo();
+}
+
+/* ─ COUNTDOWN ─ */
+function calcularCountdown() {
+  const ahora = new Date();
+  const fin = new Date(ahora);
+  fin.setHours(23, 59, 59, 0);
+  const diff = fin - ahora;
+  const h = Math.floor(diff / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById("cd-h").textContent = String(h).padStart(2,"0");
+  document.getElementById("cd-m").textContent = String(m).padStart(2,"0");
+  document.getElementById("cd-s").textContent = String(s).padStart(2,"0");
+}
+calcularCountdown();
+setInterval(calcularCountdown, 1000);
+
+/* ─ INIT ─ */
+renderFiltros();
+renderProductos(productos, "productos");
+renderTop();
+duelo();
+renderCarrito();
+</script>
+</body>
+</html>
